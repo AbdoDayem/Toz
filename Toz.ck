@@ -46,7 +46,7 @@ class Scene1 extends Scene
     { 
         super.enter();
         spork_narrate("audio/Rant1.wav", 1);
-        spork_say("Maybe start with ''Hello'' next time!", 6, @(0, 0, 0), @(-7, 4));
+        spork_say("Maybe start with ''Hello'' next time!", 5, @(0, 0, 0), @(-7, 4));
 
         block(@(0, -4), @(300, 0.1), @(0.2, 0.2, 0.2));
         // block(@(0, -3), @(300, 0.1), @(0.2, 0.2, 0.2), true);
@@ -428,83 +428,45 @@ class Scene21 extends Scene
 
 }
 // ------------------------------------------------------------------- //
-
 // Scene Setup
-SceneInterface @ scenes[0];
+22 => int NUM_SCENES;
 
-TitleScene title("Toz");
-scenes << title;
-
-Scene1 scene1;
-scenes << scene1;
-
-Scene2 scene2;
-scenes << scene2;
-
-Scene3 scene3;
-scenes << scene3;
-
-Scene4 scene4;
-scenes << scene4;
-
-Scene5 scene5;
-scenes << scene5;   
-
-Scene6 scene6;
-scenes << scene6;
-
-Scene7 scene7;
-scenes << scene7;
-
-Scene8 scene8;
-scenes << scene8;
-
-TitleScene tbc("To be continued");
-//scenes << tbc;
-
-Scene9 scene9;
-scenes << scene9;
-
-Scene10 scene10;
-scenes << scene10;
-
-Scene11 scene11;
-scenes << scene11;
-
-Scene12 scene12;
-scenes << scene12;
-
-Scene13 scene13;
-scenes << scene13;
-
-Scene14 scene14;
-scenes << scene14;
-
-Scene15 scene15;
-scenes << scene15;   
-
-Scene16 scene16;
-scenes << scene16;
-
-Scene17 scene17;
-scenes << scene17;
-
-Scene18 scene18;
-scenes << scene18;
-
-Scene19 scene19;
-scenes << scene19;
-
-Scene20 scene20;
-scenes << scene20;
-
-Scene21 scene21;
-scenes << scene21;
+// This is dumb i know, i should've set up my code differently from the start
+// but its the easiest way i could think of to reduce lag
+// Without this its too laggy to even record a milestone video
+fun SceneInterface makeScene(int i)
+{
+    if(i == 10)  { TitleScene s("To Be Continued"); return s; } // Milestone 2
+    if(i == 0)  { TitleScene s("Toz"); return s; }
+    if(i == 1)  { Scene1 s;  return s; }
+    if(i == 2)  { Scene2 s;  return s; }
+    if(i == 3)  { Scene3 s;  return s; }
+    if(i == 4)  { Scene4 s;  return s; }
+    if(i == 5)  { Scene5 s;  return s; }
+    if(i == 6)  { Scene6 s;  return s; }
+    if(i == 7)  { Scene7 s;  return s; }
+    if(i == 8)  { Scene8 s;  return s; }
+    if(i == 9)  { Scene9 s;  return s; }
+    if(i == 10) { Scene10 s; return s; }
+    if(i == 11) { Scene11 s; return s; }
+    if(i == 12) { Scene12 s; return s; }
+    if(i == 13) { Scene13 s; return s; }
+    if(i == 14) { Scene14 s; return s; }
+    if(i == 15) { Scene15 s; return s; }
+    if(i == 16) { Scene16 s; return s; }
+    if(i == 17) { Scene17 s; return s; }
+    if(i == 18) { Scene18 s; return s; }
+    if(i == 19) { Scene19 s; return s; }
+    if(i == 20) { Scene20 s; return s; }
+    if(i == 21) { Scene21 s; return s; }
+    return null;
+}
 // ------------------------------------------------------------------- //
 // Main Loop
 0 => int counter;
 
-scenes[counter].enter();
+makeScene(counter) @=> SceneInterface @ current;
+current.enter();
 
 while(true)
 {
@@ -513,15 +475,15 @@ while(true)
     Keyboard.update();
     Mouse.update();
     Gravity.update();
+    current.update();
 
-    scenes[counter].update();
-
-    if(scenes[counter].finished)
+    if(current.finished)
     {
-        scenes[counter].exit();
+        current.exit();
         counter++;
-        if(counter == scenes.size()) me.exit();
-        else scenes[counter].enter();
+        if(counter == NUM_SCENES) me.exit();
+        makeScene(counter) @=> current;
+        current.enter();
     }
 }
 
