@@ -175,6 +175,7 @@ public class Scene extends SceneInterface
             Tween.update();
         }
         this --< GG.scene();
+        this.detachChildren();
         Gravity.clear();
     }
 
@@ -313,7 +314,7 @@ public class Scene extends SceneInterface
                 
         for (GText ch : speech.chars)
         {
-            ch.color(@(0, 0, 0));
+            ch.color(color);
             ch.sca(0);
         }
         for (GText ch : speech.chars)
